@@ -7,7 +7,7 @@ export default function ExperienceSection() {
   return (
     <SectionWrapper id="experience" className="border-b border-[#262626]/70">
       <SectionHeader
-        eyebrow="04 // Experience & Leadership"
+        eyebrow="05 // Experience & Leadership"
         title="Internship experience & on-ground leadership."
         subtitle="Industry ML + MERN development alongside large-scale tech fest operations."
       />

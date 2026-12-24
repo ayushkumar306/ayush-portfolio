@@ -8,7 +8,7 @@ export default function CertificationsSection() {
     <SectionWrapper id="certifications" className="border-b border-[#262626]/70">
       <div className="mb-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
         <SectionHeader
-          eyebrow="05 // Certifications"
+          eyebrow="06 // Certifications"
           title="Verified credentials & specialized training."
           subtitle="Completed programs in Cloud Engineering, Generative AI & LLMs, Machine Learning, and OOP."
         />

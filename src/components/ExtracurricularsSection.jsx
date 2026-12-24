@@ -7,7 +7,7 @@ export default function ExtracurricularsSection() {
   return (
     <SectionWrapper id="extracurriculars" className="border-b border-[#262626]/70">
       <SectionHeader
-        eyebrow="06 // Extra-Curricular Activities"
+        eyebrow="07 // Extra-Curricular Activities"
         title="Campus leadership, AI community & hackathons."
       />
 

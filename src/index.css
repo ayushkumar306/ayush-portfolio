@@ -15,6 +15,7 @@
     background-color: #0a0a0a;
     color: #f5f5f5;
     overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   ::-webkit-scrollbar {
@@ -54,5 +55,211 @@
 
   .section-container {
     @apply mx-auto max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+}
+
+/* ==========================================================================
+   Light Theme Overrides (triggered when html.light is active)
+   Preserves accessible contrast across all surface, border, and text tokens.
+   ========================================================================== */
+html.light,
+html.light body {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+html.light ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+html.light .bg-\[\#0A0A0A\],
+html.light .bg-\[\#0A0A0A\]\/95,
+html.light .bg-\[\#0A0A0A\]\/90,
+html.light .bg-\[\#0A0A0A\]\/85,
+html.light .bg-\[\#0A0A0A\]\/80,
+html.light .bg-\[\#0A0A0A\]\/75,
+html.light .bg-\[\#0A0A0A\]\/70,
+html.light .bg-\[\#0A0A0A\]\/65 {
+  background-color: #f8fafc !important;
+}
+
+html.light header.fixed {
+  background-color: rgba(248, 250, 252, 0.88) !important;
+  border-color: #e2e8f0 !important;
+}
+
+html.light .surface-card,
+html.light .bg-\[\#121212\],
+html.light .bg-\[\#121212\]\/95,
+html.light .bg-\[\#121212\]\/90,
+html.light .bg-\[\#121212\]\/80,
+html.light .bg-\[\#121212\]\/75 {
+  background-color: #ffffff !important;
+}
+
+html.light .bg-\[\#18181B\] {
+  background-color: #f1f5f9 !important;
+}
+
+html.light .border-\[\#262626\],
+html.light .border-\[\#262626\]\/90,
+html.light .border-\[\#262626\]\/80,
+html.light .border-\[\#262626\]\/70,
+html.light .border-\[\#262626\]\/40 {
+  border-color: #e2e8f0 !important;
+}
+
+html.light .before\:bg-\[\#262626\]::before {
+  background-color: #cbd5e1 !important;
+}
+
+html.light .text-\[\#F5F5F5\] {
+  color: #0f172a !important;
+}
+
+html.light .text-\[\#D4D4D8\] {
+  color: #334155 !important;
+}
+
+html.light .text-\[\#A1A1AA\] {
+  color: #475569 !important;
+}
+
+html.light .text-\[\#71717A\] {
+  color: #64748b !important;
+}
+
+html.light .text-emerald-300,
+html.light .text-emerald-400,
+html.light .mono-label {
+  color: #047857 !important;
+}
+
+html.light .text-indigo-200,
+html.light .text-indigo-300,
+html.light .text-indigo-400 {
+  color: #4338ca !important;
+}
+
+/* Keep the terminal code window dark & legible in light mode */
+html.light .terminal-dark,
+html.light .terminal-dark * {
+  background-color: transparent;
+}
+
+html.light .terminal-dark {
+  background-color: #0f172a !important;
+  border-color: #1e293b !important;
+  color: #f8fafc !important;
+}
+
+html.light .terminal-dark .text-\[\#F5F5F5\] {
+  color: #f8fafc !important;
+}
+
+html.light .terminal-dark .text-\[\#D4D4D8\] {
+  color: #cbd5e1 !important;
+}
+
+html.light .terminal-dark .text-\[\#A1A1AA\],
+html.light .terminal-dark .text-\[\#71717A\] {
+  color: #94a3b8 !important;
+}
+
+html.light .terminal-dark .text-emerald-300,
+html.light .terminal-dark .text-emerald-400 {
+  color: #34d399 !important;
+}
+
+html.light .terminal-dark .text-indigo-400 {
+  color: #818cf8 !important;
+}
+
+html.light .terminal-dark .bg-\[\#0A0A0A\]\/90,
+html.light .terminal-dark .bg-\[\#0A0A0A\]\/75 {
+  background-color: #020617 !important;
+  border-color: #1e293b !important;
+}
+
+html.light .bg-emerald-500.text-\[\#0A0A0A\] {
+  color: #ffffff !important;
+  background-color: #059669 !important;
+}
+
+html.light .surface-card {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+/* ==========================================================================
+   Print-Friendly Resume Mode (@media print)
+   ========================================================================== */
+@media print {
+  @page {
+    margin: 12mm;
+    size: A4;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 11pt !important;
+    line-height: 1.45 !important;
+  }
+
+  header,
+  footer,
+  .no-print,
+  [role='dialog'],
+  [aria-hidden='true'] {
+    display: none !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+  }
+
+  section {
+    padding-top: 14px !important;
+    padding-bottom: 14px !important;
+    border-color: #e5e7eb !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .surface-card,
+  .surface-card-hover,
+  .glass-panel {
+    background: #ffffff !important;
+    border: 1px solid #d1d5db !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .text-\[\#F5F5F5\] {
+    color: #111827 !important;
+    -webkit-text-fill-color: #111827 !important;
+  }
+
+  p,
+  li,
+  span,
+  .text-\[\#D4D4D8\],
+  .text-\[\#A1A1AA\],
+  .text-\[\#71717A\] {
+    color: #374151 !important;
+  }
+
+  a {
+    color: #111827 !important;
+    text-decoration: none !important;
   }
 }

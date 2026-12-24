@@ -1,18 +1,29 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
+  Award,
+  Briefcase,
+  CheckCircle2,
   Code2,
   Download,
+  Eye,
   Github,
+  GraduationCap,
+  Layers,
   Linkedin,
   Mail,
   MapPin,
   Phone,
   Terminal,
+  Users,
 } from 'lucide-react';
 import { heroData, personalInfo } from '../data/portfolioData';
 
-export default function Hero() {
+export default function Hero({
+  onOpenResume,
+  recruiterMode,
+  onSetRecruiterMode,
+}) {
   const prefersReducedMotion = useReducedMotion();
 
   const containerVariants = {
@@ -67,8 +78,35 @@ export default function Hero() {
     },
   ];
 
+  const statsStrip = [
+    {
+      icon: GraduationCap,
+      value: '8.14 CGPA',
+      label: 'B.Tech CSE · JECRC University',
+      accent: 'emerald',
+    },
+    {
+      icon: Award,
+      value: '6 Verified Certifications',
+      label: 'Google Cloud, IBM, Udemy, 3Skill',
+      accent: 'indigo',
+    },
+    {
+      icon: Users,
+      value: '10,000+ Fest Attendees Managed',
+      label: 'JU Rhythm 2025 Operations Lead',
+      accent: 'emerald',
+    },
+    {
+      icon: CheckCircle2,
+      value: '43 Vitest Automated Tests',
+      label: 'MockHire AI CI/CD Pipeline',
+      accent: 'indigo',
+    },
+  ];
+
   return (
-    <section className="relative overflow-hidden border-b border-[#262626]/70 pt-14 pb-20 sm:pt-20 sm:pb-28">
+    <section className="relative overflow-hidden border-b border-[#262626]/70 pt-14 pb-16 sm:pt-20 sm:pb-20">
       {/* Subtle Grid & Ambient Glow */}
       <div
         aria-hidden="true"
@@ -108,6 +146,38 @@ export default function Hero() {
                 <MapPin className="h-3.5 w-3.5 text-emerald-400" />
                 {personalInfo.location}
               </span>
+
+              {/* Full Showcase vs 60-Second Recruiter View Toggle */}
+              <div
+                role="group"
+                aria-label="Portfolio View Mode"
+                className="no-print inline-flex items-center rounded-full border border-[#262626] bg-[#121212] p-0.5"
+              >
+                <button
+                  type="button"
+                  onClick={() => onSetRecruiterMode(false)}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] transition-all ${
+                    !recruiterMode
+                      ? 'bg-emerald-500/20 text-emerald-300'
+                      : 'text-[#A1A1AA] hover:text-[#F5F5F5]'
+                  }`}
+                >
+                  <Layers className="h-3 w-3" />
+                  <span>Full Showcase</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onSetRecruiterMode(true)}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] transition-all ${
+                    recruiterMode
+                      ? 'bg-indigo-500/20 text-indigo-300'
+                      : 'text-[#A1A1AA] hover:text-[#F5F5F5]'
+                  }`}
+                >
+                  <Briefcase className="h-3 w-3" />
+                  <span>60-Second Recruiter View</span>
+                </button>
+              </div>
             </motion.div>
 
             <motion.h1
@@ -130,7 +200,7 @@ export default function Hero() {
             {/* CTA Buttons */}
             <motion.div
               variants={itemVariants}
-              className="mt-8 flex flex-wrap items-center gap-3.5"
+              className="no-print mt-8 flex flex-wrap items-center gap-3"
             >
               <a
                 href="#projects"
@@ -140,12 +210,21 @@ export default function Hero() {
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </a>
 
+              <button
+                type="button"
+                onClick={onOpenResume}
+                className="inline-flex items-center gap-2 rounded-xl border border-indigo-500/40 bg-indigo-500/10 px-5 py-3 text-sm font-medium text-indigo-200 transition-all hover:border-indigo-400 hover:bg-indigo-500/20 hover:shadow-[0_0_24px_-8px_rgba(99,102,241,0.45)]"
+              >
+                <Eye className="h-4 w-4 text-indigo-400" />
+                <span>Preview Resume</span>
+              </button>
+
               <a
                 href={personalInfo.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 download={personalInfo.resumeFileName}
-                className="inline-flex items-center gap-2 rounded-xl border border-[#262626] bg-[#121212] px-5 py-3 text-sm font-medium text-[#F5F5F5] transition-all hover:border-emerald-500/40 hover:bg-[#18181B] hover:shadow-[0_0_24px_-8px_rgba(16,185,129,0.35)]"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#262626] bg-[#121212] px-5 py-3 text-sm font-medium text-[#F5F5F5] transition-all hover:border-emerald-500/40 hover:bg-[#18181B]"
               >
                 <Download className="h-4 w-4 text-emerald-400" />
                 <span>Download Resume</span>
@@ -178,8 +257,8 @@ export default function Hero() {
           </div>
 
           {/* Right Column: Terminal / JSON Profile Card */}
-          <motion.div variants={itemVariants} className="lg:col-span-5">
-            <div className="glass-panel relative overflow-hidden rounded-2xl p-5 shadow-2xl">
+          <motion.div variants={itemVariants} className="no-print lg:col-span-5">
+            <div className="terminal-dark glass-panel relative overflow-hidden rounded-2xl p-5 shadow-2xl">
               {/* Top Window Bar */}
               <div className="mb-4 flex items-center justify-between border-b border-[#262626] pb-3">
                 <div className="flex items-center gap-2">
@@ -275,6 +354,47 @@ export default function Hero() {
               </div>
             </div>
           </motion.div>
+        </motion.div>
+
+        {/* Engineering Stats Strip */}
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.25 }}
+          className="mt-14 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          {statsStrip.map((stat) => {
+            const Icon = stat.icon;
+            const isIndigo = stat.accent === 'indigo';
+            return (
+              <div
+                key={stat.value}
+                className={`surface-card flex items-center gap-3.5 px-4 py-3.5 transition-all ${
+                  isIndigo
+                    ? 'hover:border-indigo-500/40'
+                    : 'hover:border-emerald-500/40'
+                }`}
+              >
+                <span
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${
+                    isIndigo
+                      ? 'border-indigo-500/30 bg-indigo-500/10 text-indigo-400'
+                      : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
+                  }`}
+                >
+                  <Icon className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <div className="truncate font-mono text-xs font-semibold text-[#F5F5F5]">
+                    {stat.value}
+                  </div>
+                  <div className="truncate text-[11px] text-[#A1A1AA]">
+                    {stat.label}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </motion.div>
       </div>
     </section>

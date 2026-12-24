@@ -71,10 +71,10 @@ export const heroData = {
     },
   },
   metrics: [
-    { value: '8.14', label: 'B.Tech CSE CGPA', detail: 'JECRC University (2024–Present)' },
-    { value: '43', label: 'Vitest Suite', detail: 'CI automated on MockHire AI' },
-    { value: '6', label: 'Certifications', detail: 'Google Cloud, IBM, Udemy, 3Skill' },
-    { value: '10k+', label: 'Fest Operations', detail: 'JU Rhythm 2025 Coordinator' },
+    { value: '8.14 CGPA', label: 'B.Tech CSE', detail: 'JECRC University (2024–Present)' },
+    { value: '6 Verified', label: 'Certifications', detail: 'Google Cloud, IBM, Udemy, 3Skill' },
+    { value: '10,000+', label: 'Fest Attendees Managed', detail: 'JU Rhythm 2025 Coordinator' },
+    { value: '43 Vitest', label: 'Automated Tests', detail: 'MockHire AI CI/CD Pipeline' },
   ],
 };
 
@@ -193,18 +193,18 @@ export const projectsData = [
       'Built isolated multi-language code sandboxes (Python 3.12, C++20, Java 21) via Dockerode, secured candidate profiles with JWT/scrypt auth, and automated deployment via GitHub Actions (43 Vitest tests).',
     ],
     githubUrl: 'https://github.com/ayushkumar306',
-    liveUrl: '#',
+    liveUrl: 'https://mock-hire-ai-xi.vercel.app/',
     architecture: {
       summary:
-        'React UI (SSE + SVG Scorecard) <-> Express API (JWT/scrypt) -> Redis BullMQ -> LangGraph State Machine + Hybrid RAG (pgvector) + Dockerode Sandboxes',
+        'React / Monaco → Express → PostgreSQL pgvector Hybrid RAG → Redis BullMQ → Cyclic LangGraph State Machine → Dockerode Sandboxes',
       nodes: [
         {
           id: 'client',
-          label: 'React Control UI',
+          label: 'React / Monaco UI',
           layer: 'Frontend',
           protocol: 'SSE Telemetry · SVG',
           detail:
-            'Streams live interview state over Server-Sent Events and renders adaptive 5-axis SVG scorecards with Human-in-the-Loop (HITL) review gates.',
+            'Embedded Monaco code editor, live Server-Sent Events (SSE) telemetry, and adaptive 5-axis SVG scorecards with Human-in-the-Loop (HITL) review gates.',
         },
         {
           id: 'api',
@@ -212,23 +212,39 @@ export const projectsData = [
           layer: 'Backend & Auth',
           protocol: 'REST · JWT / scrypt',
           detail:
-            'Manages authenticated candidate profiles with scrypt password hashing, JWT tokens, and job dispatch into Redis BullMQ.',
+            'Secures candidate profiles with scrypt password hashing and JWT auth while orchestrating interview sessions and sandbox runs.',
+        },
+        {
+          id: 'rag',
+          label: 'PostgreSQL pgvector Hybrid RAG',
+          layer: 'Retrieval Tier',
+          protocol: 'RRF · Vector + Full-Text',
+          detail:
+            'Combines semantic vector search and keyword matching via Reciprocal Rank Fusion (RRF) on PostgreSQL (pgvector) to retrieve contextual interview prompts.',
+        },
+        {
+          id: 'queue',
+          label: 'Redis BullMQ',
+          layer: 'Async Queue',
+          protocol: 'Job Dispatch & Retries',
+          detail:
+            'Buffers long-running AI evaluation turns and sandbox execution tasks with reliable retries and telemetry event publishing.',
         },
         {
           id: 'agent',
-          label: 'LangGraph + Hybrid RAG',
+          label: 'Cyclic LangGraph State Machine',
           layer: 'Agentic AI Core',
-          protocol: 'Cyclic State · RRF',
+          protocol: 'Stateful Graph · HITL',
           detail:
-            'Orchestrates adaptive interview turns using a cyclic LangGraph state machine backed by Reciprocal Rank Fusion (RRF) Hybrid RAG on PostgreSQL (pgvector).',
+            'Drives multi-turn technical questioning, follow-up probing, rubric scoring, and HITL review checkpoints.',
         },
         {
           id: 'sandbox',
           label: 'Dockerode Sandboxes',
           layer: 'Code Execution',
-          protocol: 'Isolated Containers',
+          protocol: 'Py 3.12 · C++20 · Java 21',
           detail:
-            'Executes candidate code inside isolated Python 3.12, C++20, and Java 21 Docker containers managed programmatically via Dockerode.',
+            'Runs untrusted candidate submissions inside isolated multi-language Docker containers managed via Dockerode and verified by 43 Vitest tests via GitHub Actions.',
         },
       ],
       decisions: [
@@ -267,7 +283,7 @@ export const projectsData = [
     liveUrl: 'https://fitzone-chi-two.vercel.app',
     architecture: {
       summary:
-        'React.js Member & Admin Portals -> Express.js + JWT/bcrypt RBAC -> Razorpay Signature & Webhook Verifier -> MongoDB Membership Scheduler',
+        'React → Express / JWT RBAC → MongoDB Atlas → Razorpay Signature & Webhook Idempotency',
       nodes: [
         {
           id: 'ui',
@@ -275,31 +291,31 @@ export const projectsData = [
           layer: 'Member & Admin UI',
           protocol: 'Responsive SPA',
           detail:
-            'Provides member dashboards (validity tracking, history, renewals) alongside an admin panel for users, plans, payments, and contact queries.',
+            'Delivers member dashboards (validity tracking, history, renewals) and an admin panel for managing users, plans, payments, and contact queries.',
         },
         {
           id: 'auth',
-          label: 'Express.js RBAC API',
+          label: 'Express / JWT RBAC',
           layer: 'API & Security',
           protocol: 'JWT · bcrypt',
           detail:
-            'Enforces role-based access control between members and administrators using JWT sessions and bcrypt credential hashing.',
+            'Enforces role-based access control between members and admins using JWT authentication and bcrypt password hashing.',
+        },
+        {
+          id: 'db',
+          label: 'MongoDB Atlas',
+          layer: 'Persistence & Scheduling',
+          protocol: 'Automated Renewals',
+          detail:
+            'Stores member accounts, plans, payment ledgers, and automated membership schedules preventing overlapping or unverified activations.',
         },
         {
           id: 'payments',
-          label: 'Razorpay Verifier',
+          label: 'Razorpay Signature & Webhook Idempotency',
           layer: 'Payment Integrity',
-          protocol: 'Signature + Idempotency',
+          protocol: 'HMAC + Idempotent Hooks',
           detail:
-            'Validates Razorpay payment signatures on the backend and enforces webhook idempotency before confirming any plan activation.',
-        },
-        {
-          id: 'scheduler',
-          label: 'MongoDB Scheduler',
-          layer: 'Persistence',
-          protocol: 'Non-Overlapping Rules',
-          detail:
-            'Persists users, plans, and payment records while automating renewal scheduling to prevent overlapping or unverified activations.',
+            'Performs backend Razorpay signature verification and webhook idempotency checks before activating or extending memberships.',
         },
       ],
       decisions: [
@@ -402,7 +418,7 @@ export const extracurricularsData = [
 ];
 
 export const contactData = {
-  eyebrow: '07 // Get In Touch',
+  eyebrow: '08 // Get In Touch',
   title: "Let's build something scalable together",
   description:
     'Open to Full Stack & AI Developer internships, full-time roles, and collaborative engineering builds. Reach out directly via email, phone, or any of the profiles below.',

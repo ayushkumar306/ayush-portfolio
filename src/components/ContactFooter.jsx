@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowUp,
   Check,
@@ -10,6 +9,7 @@ import {
   Mail,
   Phone,
   Send,
+  Terminal,
 } from 'lucide-react';
 import { contactData, navLinks, personalInfo } from '../data/portfolioData';
 import { SectionWrapper } from './MotionPrimitives';
@@ -20,8 +20,7 @@ const socialIconMap = {
   Code2,
 };
 
-export default function ContactFooter() {
-  const [toastMessage, setToastMessage] = useState('');
+export default function ContactFooter({ onCopyEmail, onOpenTerminal }) {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [formState, setFormState] = useState({
     name: '',
@@ -34,20 +33,10 @@ export default function ContactFooter() {
     (s) => s.label === 'LinkedIn' || s.label === 'GitHub' || s.label === 'LeetCode'
   );
 
-  const showToast = (msg) => {
-    setToastMessage(msg);
-    setTimeout(() => setToastMessage(''), 2500);
-  };
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(personalInfo.email);
-      setCopiedEmail(true);
-      showToast('Email copied to clipboard');
-      setTimeout(() => setCopiedEmail(false), 2400);
-    } catch {
-      window.location.href = `mailto:${personalInfo.email}`;
-    }
+  const handleCopyClick = async () => {
+    await onCopyEmail();
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2400);
   };
 
   const handleSubmit = (e) => {
@@ -108,7 +97,7 @@ export default function ContactFooter() {
 
                   <button
                     type="button"
-                    onClick={handleCopyEmail}
+                    onClick={handleCopyClick}
                     className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2 font-mono text-xs font-medium text-emerald-300 transition-all hover:border-emerald-400 hover:bg-emerald-500/20"
                   >
                     {copiedEmail ? (
@@ -178,7 +167,7 @@ export default function ContactFooter() {
             {/* Right Quick Message Form */}
             <form
               onSubmit={handleSubmit}
-              className="space-y-4 rounded-2xl border border-[#262626] bg-[#0A0A0A]/85 p-5 sm:p-6 lg:col-span-6"
+              className="no-print space-y-4 rounded-2xl border border-[#262626] bg-[#0A0A0A]/85 p-5 sm:p-6 lg:col-span-6"
             >
               <div className="flex items-center justify-between border-b border-[#262626] pb-3">
                 <span className="text-sm font-semibold text-[#F5F5F5]">
@@ -263,26 +252,6 @@ export default function ContactFooter() {
         </div>
       </SectionWrapper>
 
-      {/* Toast Notification for Copy Email */}
-      <AnimatePresence>
-        {toastMessage && (
-          <motion.div
-            role="status"
-            aria-live="polite"
-            initial={{ opacity: 0, y: 16, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.96 }}
-            transition={{ duration: 0.2 }}
-            className="fixed right-6 bottom-6 z-50 flex items-center gap-2.5 rounded-xl border border-emerald-500/45 bg-[#121212]/95 px-4 py-3 font-mono text-xs text-emerald-300 shadow-[0_8px_30px_rgba(0,0,0,0.6)] backdrop-blur-xl"
-          >
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
-              <Check className="h-3.5 w-3.5" />
-            </span>
-            <span>{toastMessage}</span>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       {/* Clean Footer */}
       <footer className="border-t border-[#262626] py-8">
         <div className="section-container flex flex-col items-center justify-between gap-4 sm:flex-row">
@@ -300,6 +269,16 @@ export default function ContactFooter() {
                 {link.label}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={onOpenTerminal}
+              aria-label="Open Engineering Terminal"
+              title="Open Engineering Terminal (~)"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#262626] bg-[#121212] px-2.5 font-mono text-xs text-[#A1A1AA] transition-colors hover:border-emerald-500/45 hover:text-emerald-400"
+            >
+              <Terminal className="h-3.5 w-3.5" />
+              <span>&gt;_</span>
+            </button>
             <a
               href="#"
               aria-label="Back to top"
