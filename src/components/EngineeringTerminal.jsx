@@ -36,7 +36,7 @@ function evaluateCommand(rawCmd, onOpenResume) {
           '  whoami      — Profile, university, CGPA & focus',
           '  skills      — Technical skills across all 5 categories',
           '  projects    — MockHire AI & FitZone with links',
-          '  experience  — 3Skill AI/ML internship & JU Rhythm leadership',
+          '  experience  — 3Skill AI/ML internship',
           '  certs       — All 6 verified certifications + Drive link',
           '  contact     — Email, phone & social links',
           '  resume      — Open Resume PDF preview & download link',
@@ -137,7 +137,7 @@ function evaluateCommand(rawCmd, onOpenResume) {
         ],
         links: [
           {
-            label: 'Download /resume/Ayush_Kumar_Resume.pdf',
+            label: `Download ${personalInfo.resumeFileName}`,
             href: personalInfo.resumeUrl,
             download: true,
           },

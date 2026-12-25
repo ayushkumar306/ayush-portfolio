@@ -15,7 +15,6 @@ import {
   MapPin,
   Phone,
   Terminal,
-  Users,
 } from 'lucide-react';
 import { heroData, personalInfo } from '../data/portfolioData';
 
@@ -92,9 +91,9 @@ export default function Hero({
       accent: 'indigo',
     },
     {
-      icon: Users,
-      value: '10,000+ Fest Attendees Managed',
-      label: 'JU Rhythm 2025 Operations Lead',
+      icon: Briefcase,
+      value: 'AI/ML Intern · 3Skill',
+      label: 'MERN & ML Workflows (May–Jul 2026)',
       accent: 'emerald',
     },
     {

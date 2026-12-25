@@ -15,7 +15,8 @@ export const personalInfo = {
   availability: 'Full Stack & AI Developer · Open to Opportunities',
   phone: '+91-9521857487',
   email: 'ayushkumar240696@gmail.com',
-  resumeUrl: '/resume/Ayush_Kumar_Resume.pdf',
+  portfolioUrl: 'https://ayush-portfolio-six-topaz.vercel.app/',
+  resumeUrl: '/resume/Ayush_Kumar_Resume.pdf?v=3',
   resumeFileName: 'Ayush_Kumar_Resume.pdf',
   socials: [
     {
@@ -73,7 +74,7 @@ export const heroData = {
   metrics: [
     { value: '8.14 CGPA', label: 'B.Tech CSE', detail: 'JECRC University (2024–Present)' },
     { value: '6 Verified', label: 'Certifications', detail: 'Google Cloud, IBM, Udemy, 3Skill' },
-    { value: '10,000+', label: 'Fest Attendees Managed', detail: 'JU Rhythm 2025 Coordinator' },
+    { value: '2 Live Apps', label: 'Production Deployments', detail: 'MockHire AI & FitZone on Vercel' },
     { value: '43 Vitest', label: 'Automated Tests', detail: 'MockHire AI CI/CD Pipeline' },
   ],
 };
@@ -339,19 +340,6 @@ export const experienceData = [
     highlights: [],
     techStack: ['Python', 'Pandas', 'NumPy', 'Scikit-learn', 'MongoDB', 'Express.js', 'React.js', 'Node.js'],
   },
-  {
-    id: 'pos-1',
-    role: 'Event Coordinator – Paintball Arena, JU Rhythm 2025',
-    organization: 'JECRC University',
-    location: 'Jaipur, India (On-Site)',
-    period: '2025',
-    type: 'Leadership',
-    impactBadge: '10,000+ Attendees',
-    summary:
-      'Led on-ground operations and logistics for the Paintball Arena at JU Rhythm 2025, managing crowd flow and participant safety for a 10,000+ attendee tech fest while coordinating volunteer teams, equipment, and scheduled game slots.',
-    highlights: [],
-    techStack: ['10,000+ Crowd Ops', 'Safety & Logistics', 'Volunteer Coordination', 'Slot Scheduling'],
-  },
 ];
 
 export const certificationsDriveUrl =
@@ -362,37 +350,37 @@ export const certificationsData = [
     id: 'cert-1',
     title: 'Google Cloud Engineering Certificate',
     issuer: 'Google Cloud',
-    date: 'Nov 13, 2026',
+    date: 'Nov 2026',
   },
   {
     id: 'cert-2',
     title: 'Full Stack AI Engineer: Generative AI and LLMs',
     issuer: 'Udemy',
-    date: 'Oct 10, 2026',
+    date: 'Oct 2026',
   },
   {
     id: 'cert-3',
     title: 'Artificial Intelligence Fundamentals',
     issuer: 'IBM',
-    date: 'Oct 6, 2026',
+    date: 'Oct 2026',
   },
   {
     id: 'cert-4',
     title: 'Object-Oriented Programming',
     issuer: 'Udemy',
-    date: 'Oct 6, 2026',
+    date: 'Oct 2026',
   },
   {
     id: 'cert-5',
     title: 'AI & ML Internship Certificate',
     issuer: '3Skill',
-    date: 'May 5, 2026',
+    date: 'May 2026',
   },
   {
     id: 'cert-6',
     title: 'GenAI-Powered Analytics Job Simulation',
     issuer: 'Forage-Tata',
-    date: 'Mar 2, 2026',
+    date: 'Mar 2026',
   },
 ];
 
@@ -400,19 +388,19 @@ export const extracurricularsData = [
   {
     id: 'extra-1',
     title: 'Event Lead – JU Rhythm Tech Fest, JECRC University',
-    meta: '2026',
+    meta: 'Mar 2026',
     badge: 'Leadership',
   },
   {
     id: 'extra-2',
     title: 'Core Team Member – AI & ML Community, JECRC University',
-    meta: '2026',
+    meta: 'July 2026',
     badge: 'Community',
   },
   {
     id: 'extra-3',
     title: 'Participant – Smart India Hackathon (SIH)',
-    meta: '2025',
+    meta: 'Sep 2025',
     badge: 'Hackathon',
   },
 ];

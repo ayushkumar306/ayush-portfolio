@@ -212,11 +212,11 @@ export default function RecruiterQuickView({
             </div>
           </div>
 
-          {/* Experience & Leadership */}
+          {/* Experience */}
           <div className="surface-card p-6">
             <h2 className="mono-label mb-4 flex items-center gap-2">
               <Briefcase className="h-3.5 w-3.5" />
-              <span>Experience &amp; Leadership</span>
+              <span>Experience</span>
             </h2>
             <div className="space-y-4">
               {experienceData.map((exp) => (

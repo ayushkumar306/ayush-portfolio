@@ -33,7 +33,6 @@ function buildAnswer(rawQuery) {
   const mockHire = projectsData.find((p) => p.id === 'mockhire-ai');
   const fitZone = projectsData.find((p) => p.id === 'fitzone');
   const internship = experienceData.find((e) => e.id === 'exp-1');
-  const leadership = experienceData.find((e) => e.id === 'pos-1');
   const edu = aboutData.education[0];
 
   if (q.includes('mockhire') || q.includes('interview') || q.includes('langgraph') || q.includes('rag') || q.includes('docker')) {
@@ -114,7 +113,7 @@ function buildAnswer(rawQuery) {
 
   if (q.includes('lead') || q.includes('rhythm') || q.includes('extra') || q.includes('hackathon') || q.includes('sih') || q.includes('experience')) {
     return {
-      text: `Alongside his ${internship.role} internship at ${internship.organization} (${internship.period}), Ayush served as ${leadership.role} at ${leadership.organization} (2025), managing crowd flow and logistics for 10,000+ attendees. He is also an Event Lead for JU Rhythm 2026, Core Team Member of the AI & ML Community, and a Smart India Hackathon (SIH) 2025 participant.`,
+      text: `Ayush completed an ${internship.role} internship at ${internship.organization} (${internship.period}), building ML models with Pandas, NumPy, and Scikit-learn integrated with the MERN stack. In extra-curriculars, he served as Event Lead for JU Rhythm Tech Fest (Mar 2026), Core Team Member of the AI & ML Community at JECRC University (July 2026), and participated in Smart India Hackathon (SIH) (Sep 2025).`,
       actions: [
         { label: 'Jump to Experience', href: '#experience' },
         { label: 'Extra-Curriculars', href: '#extracurriculars' },
@@ -150,7 +149,7 @@ export default function RecruiterAssistant({ onOpenResume }) {
     {
       id: 'welcome',
       role: 'assistant',
-      text: "Hi! I'm Ayush's portfolio assistant. Ask me about MockHire AI, FitZone, his MERN & Agentic AI stack, 3Skill internship, 8.14 CGPA, or certifications.",
+      text: "Hi! I'm Ayush's portfolio assistant. Ask me about MockHire AI, FitZone, his MERN & Agentic AI stack, 3Skill AI/ML internship, 8.14 CGPA, or certifications.",
       actions: [
         { label: 'Preview Resume', type: 'previewResume' },
         { label: 'Download Resume PDF', href: personalInfo.resumeUrl, download: true },
